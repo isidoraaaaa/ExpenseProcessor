@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Json;
+﻿
+using System.Net.Http.Json;
 using System.Text.Json;
 using ExpenseProcessor.Models;
 
@@ -62,6 +63,22 @@ public class GeminiService
         personalExpense, isClientMeal, clientName, transportType,
         isBusinessTaxi, accommodationNights, isCreditNote,
         isValidDocument, needsReview, reviewReason.
+
+        IMPORTANT JSON FORMATTING RULES:
+        - All boolean properties MUST be JSON booleans:
+          true or false, WITHOUT quotation marks.
+        - Never use "Yes", "No", "true", or "false" as strings.
+        - Boolean properties are:
+          businessPurpose, containsAlcohol, personalExpense,
+          isClientMeal, isBusinessTaxi, isCreditNote,
+          isValidDocument, needsReview.
+        - If a boolean value cannot be determined, use false
+          and set needsReview to true.
+        - amountEur must be a JSON number or null.
+        - accommodationNights must be a JSON number or null.
+        - clientName and reviewReason must be strings or null.
+        - Return all properties, even when their values are null.
+        - Do not include Markdown, code blocks, or explanations.
         """;
 
         var request = new
